@@ -469,7 +469,7 @@
           <template v-if="isSkillsRoute">
             <DirectoryHub
               :cwd="directoryCwd"
-              :thread-id="selectedThreadId"
+              :thread-id="routeThreadId"
               @skills-changed="onSkillsChanged"
             />
           </template>
