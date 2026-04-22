@@ -3008,3 +3008,34 @@ Playwright browser runtime profiler captures route timing, Codex API network cou
 
 #### Rollback/Cleanup
 - Delete generated files under `output/playwright/` if local artifacts are no longer needed
+
+---
+
+### Codex.app-style Plugins Directory
+
+#### Feature/Change Name
+The `#/skills` route shows a full Skills & Apps directory with Plugins, Apps, MCPs, and Skills tabs.
+
+#### Prerequisites/Setup
+1. Dev server running at `http://127.0.0.1:4173`
+2. Codex CLI available in `PATH`
+3. Optional: a Codex CLI version with `plugin/list`, `app/list`, and `mcpServerStatus/list` app-server APIs
+
+#### Steps
+1. Open `http://127.0.0.1:4173/#/skills`
+2. Verify the page title is `Skills & Apps` and the tab row contains `Plugins`, `Apps`, `MCPs`, and `Skills`
+3. On `Plugins`, verify plugin cards load, or a non-blocking unavailable message appears on older Codex CLI versions
+4. Open a plugin card when one is available and verify description, capabilities, included apps/skills/MCPs, and install/uninstall or enable/disable actions are visible
+5. Switch to `Apps` and verify app cards load, or the unavailable/empty state appears without breaking the page
+6. Switch to `MCPs` and verify MCP server cards show auth status and tool/resource counts, or the unavailable/empty state appears without breaking the page
+7. Switch to `Skills` and verify existing Skills Hub search, install, uninstall, sync, and enable/disable behavior still works
+
+#### Expected Results
+- The directory tabs render without a full-page error
+- Plugin/app/MCP API failures are isolated to their tab
+- Existing Skills Hub behavior remains available under the `Skills` tab
+- App and plugin enable/disable actions update their local card state after a successful config write
+
+#### Rollback/Cleanup
+- Re-enable any app or plugin disabled during testing
+- Uninstall any plugin installed only for this test
